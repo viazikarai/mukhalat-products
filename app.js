@@ -37,7 +37,7 @@ const productDialog=document.getElementById('product-dialog');
 const listDialog=document.getElementById('list-dialog');
 function saveList(){try{localStorage.setItem('mukhalat-care-list',JSON.stringify(careList));}catch{}document.getElementById('list-count').textContent=careList.length;}
 function priceText(p){return p.price?'TSh '+p.price.toLocaleString('en-US'):p.samplePrice?'Sample price · TSh '+p.samplePrice.toLocaleString('en-US'):'Price on enquiry';}
-function orderUrl(p,quantity=1){return whatsapp+'?text='+encodeURIComponent(`Hello Mukhalat Products! I would like to order ${quantity} × ${p.name}${p.size?' ('+p.size+')':''}${p.price?' — TSh '+p.price.toLocaleString('en-US')+' each':''}. Please let me know availability, delivery and payment details. Thank you!`);}
+function orderUrl(p,quantity=1){return whatsapp+'?text='+encodeURIComponent(`Hello Mukhalat Products! I would like to order ${quantity} × ${p.name}${p.size?' ('+p.size+')':''}${p.price?' — TSh '+p.price.toLocaleString('en-US')+' each':''}. Please let me know ${p.price?'availability':'the actual price and availability'}, delivery and payment details. Thank you!`);}
 function renderProducts(){
  const query=search.value.trim().toLocaleLowerCase();
  const found=products.filter(p=>(selectedCategory==='all'||p.category===selectedCategory)&&`${p.name} ${p.type} ${p.description}`.toLocaleLowerCase().includes(query));
