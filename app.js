@@ -64,4 +64,4 @@ const menuToggle=document.getElementById('menu-toggle');const navigation=documen
 function closeMenu(){navigation.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Open menu');}
 menuToggle.addEventListener('click',()=>{const isOpen=navigation.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(isOpen));menuToggle.setAttribute('aria-label',isOpen?'Close menu':'Open menu');});
 navigation.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();});
-document.getElementById('year').textContent=new Date().getFullYear();saveList();renderProducts();
+document.getElementById('year').textContent=new Date().getFullYear();saveList();const requestedCollection=new URLSearchParams(location.search).get('collection');if(['hair','curls','wax','all'].includes(requestedCollection)){selectCategory(requestedCollection);}else{renderProducts();}
